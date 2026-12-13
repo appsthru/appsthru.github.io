@@ -1,6 +1,7 @@
 ---
 import { Icon } from "astro-icon/components";
 import ProjectCard from "./ProjectCard.astro";
+import Blocks from "./Blocks.astro";
 import { featuredProjects } from "../../data/projects";
 import { useTranslations, type Lang } from "../../i18n/translations";
 
@@ -9,8 +10,10 @@ const t = useTranslations(lang);
 const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
-<div class="wrap">
-  <section class="section" style="padding-top:calc(4 * var(--leading))">
+<div class="hero-band">
+  <Blocks class="hero-blocks" />
+  <div class="wrap">
+  <section class="section hero" style="padding-top:calc(4 * var(--leading))">
     <h1 class="display">{t.hero.lines.map((l) => <span class="line">{l}</span>)}</h1>
     <p class="lede">{t.hero.sub}</p>
     <div class="actions">
@@ -18,7 +21,10 @@ const pad = (n: number) => String(n).padStart(2, "0");
       <a class="btn btn-ghost btn-lg" href={t.routes.projects}>{t.hero.secondary}</a>
     </div>
   </section>
+  </div>
+</div>
 
+<div class="wrap">
   <section class="section" aria-labelledby="services-title">
     <span class="kicker-label" id="services-title">{t.services.kicker}</span>
     <hr class="caption-rule" />

@@ -1,0 +1,13 @@
+---
+// Composition de blocs de couleur reprise de la couverture des présentations Appsthru :
+// quatre aplats calés sur une grille de 136 px (acier profond, acier, encre, acier clair).
+interface Props { class?: string }
+const { class: cls = "" } = Astro.props;
+---
+
+<div class={`blocks ${cls}`} aria-hidden="true">
+  <span class="b b1"></span>
+  <span class="b b2"></span>
+  <span class="b b3"></span>
+  <span class="b b4"></span>
+</div>
