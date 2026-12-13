@@ -1,0 +1,88 @@
+---
+import { Icon } from "astro-icon/components";
+import ProjectCard from "./ProjectCard.astro";
+import { featuredProjects } from "../../data/projects";
+import { useTranslations, type Lang } from "../../i18n/translations";
+
+const lang = (Astro.currentLocale ?? "fr") as Lang;
+const t = useTranslations(lang);
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<div class="wrap">
+  <section class="section" style="padding-top:calc(4 * var(--leading))">
+    <h1 class="display">{t.hero.lines.map((l) => <span class="line">{l}</span>)}</h1>
+    <p class="lede">{t.hero.sub}</p>
+    <div class="actions">
+      <a class="btn btn-primary btn-lg" href={t.routes.contact}>{t.hero.primary}</a>
+      <a class="btn btn-ghost btn-lg" href={t.routes.projects}>{t.hero.secondary}</a>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="services-title">
+    <span class="kicker-label" id="services-title">{t.services.kicker}</span>
+    <hr class="caption-rule" />
+    <div class="cells">
+      {
+        t.services.items.map((s) => (
+          <div class="cell">
+            <Icon name={s.icon} class="cell-icon" stroke-width="1.5" aria-hidden="true" />
+            <h2>{s.title}</h2>
+            <p>{s.body}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-title">
+    <span class="kicker-label" id="featured-title">{t.featured.kicker}</span>
+    <hr class="caption-rule" />
+    <div class="cells">
+      {featuredProjects.map((p) => <ProjectCard project={p} />)}
+    </div>
+    <p style="margin-top:var(--leading)"><a class="text-link" href={t.routes.projects}>{t.featured.all}</a></p>
+  </section>
+
+  <section class="section" aria-labelledby="method-title">
+    <span class="kicker-label">{t.method.kicker}</span>
+    <hr class="caption-rule" />
+    <div class="plate">
+      <div class="plate-head">
+        <span class="ph-title" id="method-title">{t.method.title}</span>
+        <span class="ph-cell">{t.method.rows.length} {lang === "fr" ? "étapes" : "steps"}</span>
+      </div>
+      <table class="table spec">
+        <colgroup><col class="c-num" /><col class="c-step" /><col class="c-val" /><col /></colgroup>
+        <thead>
+          <tr>
+            <th scope="col">{t.method.cols.num}</th>
+            <th scope="col">{t.method.cols.step}</th>
+            <th scope="col">{t.method.cols.value}</th>
+            <th scope="col">{t.method.cols.note}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            t.method.rows.map((r, i) => (
+              <tr>
+                <td class="s-num">{pad(i + 1)}</td>
+                <td>{r.step}</td>
+                <td class="s-val">{r.value}</td>
+                <td class="s-note">{r.note}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="close-title">
+    <span class="kicker-label">{t.close.kicker}</span>
+    <hr class="caption-rule" />
+    <h2 class="title-upper" id="close-title" style="font-size:32px;line-height:36px">{t.close.title}</h2>
+    <p class="lede" style="margin-top:var(--half)">{t.close.sub}</p>
+    <div class="actions"><a class="btn btn-primary btn-lg" href={t.routes.contact}>{t.close.cta}</a></div>
+  </section>
+</div>

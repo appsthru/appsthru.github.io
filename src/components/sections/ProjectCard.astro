@@ -1,0 +1,24 @@
+---
+import type { Project } from "../../data/projects";
+import { categoryLabels } from "../../data/projects";
+import { useTranslations, type Lang } from "../../i18n/translations";
+
+interface Props { project: Project; headingLevel?: "h2" | "h3" }
+const { project: p, headingLevel = "h3" } = Astro.props;
+const lang = (Astro.currentLocale ?? "fr") as Lang;
+const t = useTranslations(lang);
+const H = headingLevel;
+---
+
+<article class="cell" id={p.slug}>
+  <span class="kicker-label" style="margin:0">{categoryLabels[p.category][lang]} · {p.year}</span>
+  <H>{p.name}</H>
+  <p>{p.summary[lang]}</p>
+  <div class="links-tags" style="display:flex;gap:var(--space-2);flex-wrap:wrap">
+    {p.stack.map((s) => <span class="tag tag-outline">{s}</span>)}
+  </div>
+  <div class="links">
+    {p.demo && <a class="btn btn-secondary" href={p.demo}>{t.projects.demo}</a>}
+    <a class="btn btn-ghost" href={p.repo}>{t.projects.repo}</a>
+  </div>
+</article>

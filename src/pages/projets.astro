@@ -1,0 +1,11 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Section from "../components/sections/Projects.astro";
+import { useTranslations } from "../i18n/translations";
+const t = useTranslations("fr");
+const metadata = { title: t.meta.projects.title, description: t.meta.projects.description };
+---
+
+<BaseLayout {metadata}>
+  <Section />
+</BaseLayout>

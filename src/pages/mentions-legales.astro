@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { siteConfig } from "../config/site";
+import { useTranslations } from "../i18n/translations";
+const t = useTranslations("fr");
+const metadata = { title: t.meta.legal.title, description: t.meta.legal.description };
+// Les éléments entre crochets sont à compléter une fois l'immatriculation faite.
+---
+
+<BaseLayout {metadata}>
+  <div class="wrap">
+    <section class="section prose-legal" style="padding-top:calc(3 * var(--leading))">
+      <span class="kicker-label">Informations</span>
+      <hr class="caption-rule" />
+      <h1 class="display" style="font-size:clamp(40px,6vw,72px)">Mentions légales</h1>
+
+      <h2>Éditeur du site</h2>
+      <p>Appsthru, nom commercial de <span class="placeholder">[Prénom Nom]</span>, entrepreneur individuel (micro-entreprise).</p>
+      <p>SIREN <span class="placeholder">[000 000 000]</span> · SIRET <span class="placeholder">[000 000 000 00000]</span></p>
+      <p>Adresse : <span class="placeholder">[adresse de domiciliation]</span></p>
+      <p>TVA non applicable, article 293 B du Code général des impôts.</p>
+      <p>Contact : <a class="text-link" href="/contact">page contact</a></p>
+      <p>Directeur de la publication : <span class="placeholder">[Prénom Nom]</span></p>
+
+      <h2>Hébergement</h2>
+      <p>GitHub, Inc. (GitHub Pages), 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+
+      <h2>Données personnelles</h2>
+      <p>Ce site ne dépose aucun cookie et ne collecte aucune donnée de mesure d’audience. Les e-mails que vous nous envoyez servent uniquement à vous répondre.</p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>Les textes, le logo et la charte graphique d’{siteConfig.name} sont protégés. Le code des projets présentés est publié sous la licence indiquée dans chaque dépôt GitHub.</p>
+    </section>
+  </div>
+</BaseLayout>

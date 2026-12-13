@@ -1,0 +1,40 @@
+---
+import { siteConfig } from "../../config/site";
+import ObfuscatedEmail from "../ui/ObfuscatedEmail.astro";
+import { useTranslations, type Lang } from "../../i18n/translations";
+
+const lang = (Astro.currentLocale ?? "fr") as Lang;
+const t = useTranslations(lang);
+---
+
+<div class="wrap">
+  <section class="section" style="padding-top:calc(3 * var(--leading))">
+    <span class="kicker-label">{t.contact.kicker}</span>
+    <hr class="caption-rule" />
+    <h1 class="display" style="font-size:clamp(40px,6vw,72px)">{t.contact.title}</h1>
+    <p class="lede">{t.contact.intro}</p>
+  </section>
+  <section class="section" style="padding-top:0">
+    <div class="cells">
+      <div class="cell">
+        <span class="kicker-label" style="margin:0">{t.contact.emailLabel}</span>
+        <ObfuscatedEmail email={siteConfig.email} class="title-upper" />
+        <div class="links"><a class="btn btn-primary" href="#" data-mail>{t.contact.write}</a></div>
+      </div>
+      <div class="cell">
+        <span class="kicker-label" style="margin:0">{t.contact.elsewhere}</span>
+        <p><a class="text-link" href={siteConfig.links.github} rel="me">GitHub · appsthru</a></p>
+        {siteConfig.links.linkedin && <p><a class="text-link" href={siteConfig.links.linkedin} rel="me">LinkedIn</a></p>}
+      </div>
+    </div>
+  </section>
+</div>
+<script define:vars={{ rev: siteConfig.email.split("").reverse().join("") }}>
+  // L'adresse n'apparaît en clair qu'au clic, pour limiter les robots
+  document.querySelectorAll("[data-mail]").forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.preventDefault();
+      location.href = "mailto:" + rev.split("").reverse().join("");
+    }),
+  );
+</script>

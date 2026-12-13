@@ -1,0 +1,23 @@
+---
+import ProjectCard from "./ProjectCard.astro";
+import { visibleProjects } from "../../data/projects";
+import { useTranslations, type Lang } from "../../i18n/translations";
+
+const lang = (Astro.currentLocale ?? "fr") as Lang;
+const t = useTranslations(lang);
+const list = [...visibleProjects].sort((a, b) => b.year - a.year);
+---
+
+<div class="wrap">
+  <section class="section" style="padding-top:calc(3 * var(--leading))">
+    <span class="kicker-label">{t.projects.kicker} · {list.length}</span>
+    <hr class="caption-rule" />
+    <h1 class="display" style="font-size:clamp(40px,6vw,72px)">{t.projects.title}</h1>
+    <p class="lede">{t.projects.intro}</p>
+  </section>
+  <section class="section" style="padding-top:0">
+    {list.length === 0 ? <p>{t.projects.empty}</p> : (
+      <div class="cells">{list.map((p) => <ProjectCard project={p} headingLevel="h2" />)}</div>
+    )}
+  </section>
+</div>
